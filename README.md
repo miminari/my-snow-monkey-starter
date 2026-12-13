@@ -8,7 +8,7 @@ Snow Monkeyのカスタマイズをするプラグイン生成のスターター
 
 ## Install
 
-Node.js と npm
+Node.js（24 以上。`.node-version` を参照）と npm
 https://docs.npmjs.com/downloading-and-installing-node-js-and-npm
 
 Docker
