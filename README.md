@@ -53,19 +53,42 @@ https://getcomposer.org/doc/00-intro.md
 
 `npm run init:colors`
 
-### 2. Build
+### 2. Icons（任意）
+
+SVG アイコンを [nubui](https://github.com/photosynthesic/nubui) で CSS マスクのクラスに変換できます。
+
+1. `src/svg/icons/` に SVG ファイルを置く（ファイル名がクラス名になります。例：`star.svg` → `.mask-icon-star`）
+2. 次のコマンドを実行すると、`src/scss/_icon-masks.css` とプレビューページ（`docs/icon-preview.html`）が生成されます
+
+`npm run icon`
+
+（プレビューが不要なときは `npm run icon:masks`）
+
+3. 初回だけ、`src/scss/style.scss` に次の1行を追加して読み込みます
+
+```scss
+@import "icon-masks";
+```
+
+4. HTML では次のように使います。色は `color`（`currentColor`）、大きさは幅と高さで指定します
+
+```html
+<span class="mask-icon-star" style="display:inline-block;width:1.5em;height:1.5em;"></span>
+```
+
+### 3. Build
 
 `npm run build`
 
-### 3. watch
+### 4. watch
 
 `npm run watch`
 
-### 4. release
+### 5. release
 
 `npm run release`
 
-### 5. dist
+### 6. dist
 
 `npm run dist`
 

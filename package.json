@@ -9,11 +9,11 @@
     "build": "npm run build:css & npm run build:js",
     "watch": "npm run watch:css & npm run watch:js",
     "release": "npm run release:css & npm run release:js",
-    "sass": "sass --no-source-map src/scss/style.scss:src/style.css & sass --no-source-map src/scss/editor-style.scss:src/editor-style.css",
-    "autoprefix": "npx postcss src/**/*.css --use autoprefixer -d src/ --no-map",
-    "svginline": "npx postcss src/**/*.css --use postcss-inline-svg -d src/ --no-map",
+    "sass": "sass --no-source-map src/scss/style.scss:src/style.css src/scss/editor-style.scss:src/editor-style.css",
+    "autoprefix": "npx postcss src/style.css src/editor-style.css --use autoprefixer -d src/ --no-map",
+    "svginline": "npx postcss src/style.css src/editor-style.css --use postcss-inline-svg -d src/ --no-map",
     "lint:css": "wp-scripts lint-style 'src/**/*.css' --fix",
-    "build:css": "npm run sass && npx postcss src/**/*.css --use postcss-inline-svg autoprefixer -d build/ --no-map && npm run lint:css",
+    "build:css": "npm run sass && npx postcss src/style.css src/editor-style.css --use postcss-inline-svg autoprefixer -d build/ --no-map && npm run lint:css",
     "minify:css": "sass --style=compressed build/style.css:build/style.min.css",
     "watch:css": "nodemon -e scss -x \"npm run build:css\"",
     "release:css": "npm run build:css && npm run minify:css",
@@ -27,16 +27,13 @@
     "init:colors": "node color-picker.js",
     "check-licenses": "wp-scripts check-licenses",
     "lint:php": "composer format & composer phpcs",
-    "rimraf": "rimraf src/svg/dist",
-    "imageminsvgo": "node src/svg/imagemin-svgo.js",
-    "prebuildsprite": "npm run imageminsvgo",
-    "buildsprite": "svgstore -o build/svg/svgsprite.svg build/svg/icons/**/*.svg --inline",
-    "embedsprite": "node src/svg/embed-sprite.js",
-    "svgsprite": "npm run rimraf && npm run buildsprite && npm run embedsprite"
+    "icon": "nubui icon:build --icon-dir src/svg/icons --format css --output src/scss/_icon-masks.css",
+    "icon:masks": "nubui icon:masks --icon-dir src/svg/icons --format css --output src/scss/_icon-masks.css"
   },
   "author": "photosynthesic",
   "license": "GPL-2.0+",
   "devDependencies": {
+    "@photosynthesic/nubui": "^0.1.8",
     "@wordpress/env": "^12.3.0",
     "@wordpress/scripts": "^37.3.0",
     "autoprefixer": "^10.7.1",
@@ -47,16 +44,11 @@
     "sass": "^1.109.0"
   },
   "dependencies": {
-    "@ixkaito/imagemin": "^0.1.0",
-    "ejs": "^3.0.1",
     "focus-visible": "^5.2.0",
     "glightbox": "^2.0.6",
-    "imagemin": "^7.0.1",
-    "imagemin-svgo": "^7.1.0",
     "nodemon": "^3.1.14",
     "postcss": "^8.5.34",
-    "postcss-cli": "^12.0.0",
-    "svgstore-cli": "^1.3.1"
+    "postcss-cli": "^12.0.0"
   },
   "browserslist": [
     "last 1 version",
