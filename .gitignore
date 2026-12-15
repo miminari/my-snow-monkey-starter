@@ -13,3 +13,9 @@ node_modules
 
 .wp-env.override.json
 .husky
+
+# nubui (npm run icon)
+.nubui-cache.json
+/src/svg/icons/format/
+/docs/icon-preview.html
+/docs/icon-masks.css
